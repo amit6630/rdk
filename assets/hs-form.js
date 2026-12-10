@@ -14,7 +14,13 @@
       if (ok) ok.hidden = true;
       if (err) err.hidden = true;
       if (btn) { btn.disabled = true; btn.textContent = 'שולח...'; }
-      fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
+      var data = new FormData(form);
+      var now = new Date();
+      data.append('מועד אישור מדיניות הפרטיות ותנאי השימוש',
+        now.toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem' }) + ' (' + now.toISOString() + ')');
+      data.append('נוסח האישור', 'קראתי ואני מאשר/ת את מדיניות הפרטיות ואת תנאי השימוש (גרסה מ-10/12/2026)');
+      data.append('עמוד השליחה', location.href);
+      fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data })
         .then(function (r) { return r.json(); })
         .then(function (data) {
           if (!data || !data.success) throw new Error('not sent');
