@@ -5,7 +5,7 @@
 (function () {
   var KEY = 'hs-consent';
   var VERSION = 1;
-  var GA_ID = 'G-BNVZGT0VKE';
+  var GA_ID = 'G-971EFVL3QW';
   var gaLoaded = false;
   var box = null;
 
